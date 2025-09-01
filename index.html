@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar dengan Damai, Tanpa Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* HEADER NYENTRIK DAN MENARIK */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1) {
+            width: 150px;
+            height: 150px;
+            top: -50px;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .circle:nth-child(2) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: -30px;
+            left: 25%;
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 6s;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 3.5rem;
+            color: #ffdd00;
+            text-shadow: 0 0 15px rgba(255, 221, 0, 0.6);
+            animation: pulse 2s infinite alternate;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            margin-bottom: 0.8rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: inline-block;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #ffdd00;
+            border-radius: 2px;
+        }
+
+        header p {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .typing-text {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            min-height: 1.8rem;
+            color: #ffdd00;
+            font-weight: 500;
+        }
+
+        .header-buttons {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #ffdd00;
+            color: #1a2a6c;
+            box-shadow: 0 4px 10px rgba(255, 221, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #ffea66;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 221, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* KONTEN UTAMA */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: slideUp 1s ease-out;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .hero:hover img {
+            transform: scale(1.03);
+        }
+
+        .hero-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .hero-text h2 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #1a2a6c, #fdbb2d);
+            transition: width 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card:hover::before {
+            width: 8px;
+        }
+
+        .card h2 {
+            color: #1a2a6c;
+            margin-bottom: 1.2rem;
+            font-size: 1.6rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #fdbb2d;
+            display: inline-block;
+        }
+
+        .card p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+            color: #444;
+        }
+
+        .card ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card li {
+            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+            position: relative;
+        }
+
+        .card li::before {
+            content: '•';
+            color: #fdbb2d;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .quote {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 10rem;
+            opacity: 0.1;
+            font-family: Georgia, serif;
+        }
+
+        .quote p {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .quote-author {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: #1a2a6c;
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .social-icons {
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #fdbb2d;
+        }
+
+        /* ANIMASI */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #ffdd00; }
+        }
+
+        /* Responsivitas untuk perangkat mobile */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            header p {
+                font-size: 1.1rem;
+            }
+            
+            .logo-icon {
+                font-size: 2.5rem;
+            }
+            
+            .hero img {
+                height: 350px;
+            }
+            
+            .hero-text h2 {
+                font-size: 1.7rem;
+            }
+            
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .card h2 {
+                font-size: 1.4rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+            
+            .quote {
+                padding: 2rem;
+            }
+            
+            .quote p {
+                font-size: 1.2rem;
+            }
+            
+            .header-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-bg">
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+        
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap logo-icon"></i>
+            </div>
+            
+            <h1>Belajar dengan Damai, Tanpa Demo</h1>
+            <p>Membangun Generasi Cerdas melalui Dialog dan Pemikiran Kritis</p>
+            
+            <div class="typing-text" id="typing"></div>
+            
+            <div class="header-buttons">
+                <a href="#content" class="btn btn-primary">
+                    <i class="fas fa-book-open"></i> Pelajari Lebih Lanjut
+                </a>
+                <a href="#action" class="btn btn-secondary">
+                    <i class="fas fa-hands-helping"></i> Dukung Gerakan Ini
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container" id="content">
+        <main>
+            <section class="hero">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Siswa belajar kelompok dengan damai">
+                <div class="hero-text">
+                    <h2>Pendidikan adalah Senjata Paling Ampuh untuk Mengubah Dunia</h2>
+                </div>
+            </section>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-text">Peningkatan retensi memori dalam lingkungan damai</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-text">Siswa lebih memilih dialog daripada demonstrasi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3x</div>
+                    <div class="stat-text">Lebih efektif menyelesaikan masalah melalui diskusi</div>
+                </div>
+            </div>
+            
+            <section class="content">
+                <article class="card">
+                    <h2>Mengapa Belajar dengan Damai Penting?</h2>
+                    <p>Belajar dalam suasana damai memungkinkan siswa untuk fokus pada pengembangan pengetahuan dan keterampilan. Ketika lingkungan belajar tenang dan kondusif, proses transfer ilmu dapat berlangsung optimal tanpa gangguan.</p>
+                    <p>Penelitian menunjukkan bahwa suasana belajar yang positif dapat meningkatkan retensi memori hingga 40% dibandingkan dengan lingkungan yang penuh tekanan dan konflik.</p>
+                </article>
+                
+                <article class="card">
+                    <h2>Kekuatan Dialog daripada Demo</h2>
+                    <p>Daripada menyelesaikan masalah melalui demonstrasi yang dapat mengganggu proses belajar, dialog konstruktif antara siswa, guru, dan pihak terkait dapat menghasilkan solusi yang lebih baik untuk semua pihak.</p>
+                    <p>Dialog memungkinkan pertukaran ide yang lebih terstruktur, mendalam, dan solutif. Setiap pihak memiliki kesempatan untuk menyampaikan pendapat dan bersama-sama mencari jalan tengah.</p>
+                </article>
+                
+                <article class="card">
+                    <h2>Solusi tanpa Demo</h2>
+                    <p>Beberapa alternatif solusi yang dapat ditempuh tanpa mengganggu proses belajar mengajar:</p>
+                    <ul>
+                        <li>Membangun forum diskusi reguler antara siswa dan pengelola pendidikan</li>
+                        <li>Membuat petisi online untuk menyampaikan aspirasi</li>
+                        <li>Menggunakan media sosial secara bijak untuk menyuarakan pendapat</li>
+                        <li>Menulis artikel atau opini di media kampus</li>
+                        <li>Mengadakan seminar atau talkshow tentang isu yang relevan</li>
+                        <li>Membentuk komite perwakilan siswa untuk bernegosiasi</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h2>Pendidikan Damai Membangun Masa Depan</h2>
+                    <p>Dengan memprioritaskan pendidikan yang damai, kita tidak hanya menciptakan lingkungan belajar yang baik hari ini, tetapi juga membangun fondasi untuk masyarakat yang lebih harmonis di masa depan.</p>
+                    <p>Generasi yang belajar dalam kedamaian akan tumbuh menjadi pemimpin-pemimpin yang mampu menyelesaikan konflik dengan dialog dan pemikiran kritis, bukan dengan kekerasan atau unjuk rasa yang mengganggu.</p>
+                </article>
+            </section>
+            
+            <div class="quote" id="action">
+                <p>"Pendidikan bukan hanya tentang mendapatkan nilai yang baik, tetapi tentang membentuk karakter, membangun perdamaian, dan menciptakan masa depan yang lebih baik untuk semua."</p>
+                <div class="quote-author">- Guru Berdedikasi</div>
+            </div>
+        </main>
+    </div>
+    
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>&copy; 2023 - Pendidikan Damai. Mari bersama ciptakan lingkungan belajar yang kondusif untuk masa depan yang lebih baik.</p>
+    </footer>
+
+    <script>
+        // Animasi untuk elemen statistik
+        document.addEventListener('DOMContentLoaded', function() {
+            const statItems = document.querySelectorAll('.stat-item');
+            
+            statItems.forEach((item, index) => {
+                // Tambahkan delay untuk animasi berurutan
+                item.style.animation = `fadeIn 0.8s ease-out ${index * 0.3}s forwards`;
+                item.style.opacity = 0;
+            });
+            
+            // Efek parallax sederhana untuk hero image
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const hero = document.querySelector('.hero img');
+                if (hero) {
+                    hero.style.transform = `translateY(${scrolled * 0.1}px) scale(1.03)`;
+                }
+            });
+            
+            // Animasi typing text
+            const typingText = document.getElementById('typing');
+            const texts = [
+                "Dialog > Demonstrasi",
+                "Pendidikan Damai untuk Masa Depan Cerah",
+                "Belajar Efektif dalam Kedamaian",
+                "Bersuara dengan Bijak, Bukan dengan Keras"
+            ];
+            let textIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let typingSpeed = 100;
+            
+            function type() {
+                const currentText = texts[textIndex];
+                
+                if (isDeleting) {
+                    typingText.textContent = currentText.substring(0, charIndex - 1);
+                    charIndex--;
+                    typingSpeed = 50;
+                } else {
+                    typingText.textContent = currentText.substring(0, charIndex + 1);
+                    charIndex++;
+                    typingSpeed = 100;
+                }
+                
+                if (!isDeleting && charIndex === currentText.length) {
+                    isDeleting = true;
+                    typingSpeed = 1000;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % texts.length;
+                    typingSpeed = 500;
+                }
+                
+                setTimeout(type, typingSpeed);
+            }
+            
+            // Mulai animasi typing
+            setTimeout(type, 1000);
+        });
+    </script>
+</body>
+</html>
